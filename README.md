@@ -25,3 +25,8 @@ The real site stays safe on `main`. The `suspended` branch holds a "Temporarily 
 Set the production branch back to `main` in the same place. Live again in about a minute.
 
 Do not click **Disconnect** in Cloudflare. It freezes the site instead of turning it off.
+
+## Current status: SUSPENDED
+
+`index.html` on `main` is currently the suspended notice. The full site is saved on the `live-backup` branch.
+To restore: `git checkout live-backup -- index.html`, commit, and push to `main`.
