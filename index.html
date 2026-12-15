@@ -583,22 +583,15 @@ var SHEET_ID = '1KCc5j1-E33leXtiCA51c1-8D-ShE9rzFCGMUw5rBXlk';
   window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'home');});
   show(location.hash.slice(1)||'home');
 
-  var CONTACT_EMAIL='director@wabash.net';
   /* Paste the Google Apps Script web app address (ends in /exec) between the quotes
      to send messages straight from the site. Blank = open the visitor's email app. */
-  var FORM_URL='';
+  var FORM_URL='https://script.google.com/macros/s/AKfycbwzkVGChtE-42ATFVe5maNbaFARBjtz05oy8djMs3W2fUZAiFcsR_YWU19BNZ21UBuU/exec';
   document.getElementById('contactForm').addEventListener('submit',function(e){
     e.preventDefault();
     var f=e.target,note=document.getElementById('formNote'),btn=f.querySelector('button'),g=function(id){return document.getElementById(id).value.trim();};
     note.style.display='block';
     if(!g('n')||!g('s')||!g('m')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('e'))){note.textContent='Please fill in your name, a valid email, a subject, and a message.';return;}
     var updates=document.getElementById('upd').checked;
-    if(!FORM_URL){
-      var body='From: '+g('n')+' <'+g('e')+'>\n'+(updates?'Wants email updates: Yes\n':'')+'\n'+g('m');
-      note.textContent='Your email app should open with the message ready to send. If it does not, please call the office.';
-      window.location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(g('s'))+'&body='+encodeURIComponent(body);
-      return;
-    }
     btn.disabled=true;btn.textContent='Sending\u2026';note.textContent='';
     fetch(FORM_URL,{method:'POST',body:new URLSearchParams({name:g('n'),email:g('e'),subject:g('s'),message:g('m'),updates:updates?'yes':'no',website:g('hp')})})
     .then(function(r){return r.json();})
@@ -740,7 +733,6 @@ var SHEET_ID = '1KCc5j1-E33leXtiCA51c1-8D-ShE9rzFCGMUw5rBXlk';
       var q=encodeURIComponent((v.streetaddress||'505 SW 10th St.')+', '+(v.citystatezip||'Fairfield, IL 62837'));
       if(m&&m.tagName==='IFRAME')m.src='https://maps.google.com/maps?q='+q+'&z=14&output=embed';
       else if(m)m.href='https://www.google.com/maps/search/?api=1&query='+q;}
-    if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email||'')){CONTACT_EMAIL=v.email;each('[data-email]',function(a){a.textContent=v.email;a.href='mailto:'+v.email;});each('[data-email-text]',function(a){a.textContent=v.email;});}
     var fb=safeUrl(v.facebooklink);if(fb)each('[data-fb]',function(a){a.href=fb;});
     var st=safeUrl(v.weatherstationlink);if(st)each('[data-station]',function(a){a.href=st;a.target='_blank';a.rel='noopener';a.removeAttribute('data-placeholder');a.removeAttribute('title');});
   }).catch(function(){});
