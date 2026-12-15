@@ -526,7 +526,6 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
           <h3>Wayne County EMA</h3>
           <p><span data-addr1>505 SW 10th St.</span><br><span data-addr2>Fairfield, Illinois 62837</span></p>
           <a class="phone" data-phone href="tel:+16188423884">(618) 842-3884</a>
-          <p><a class="email" data-email href="mailto:director@wabash.net">director@wabash.net</a></p>
         </div>
       </div>
     </div>
@@ -540,7 +539,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
     <ul class="fl">
       <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#preparedness">Preparedness</a></li><li><a href="#members">Members</a></li><li><a href="#weather">Weather</a></li><li><a href="#contact">Contact</a></li>
     </ul>
-    <div>Wayne County Emergency Management Agency · <span data-addr1>505 SW 10th St.</span>, <span data-addr2>Fairfield, Illinois 62837</span> · <span data-phone-text>(618) 842-3884</span> · <a data-email href="mailto:director@wabash.net">director@wabash.net</a></div>
+    <div>Wayne County Emergency Management Agency · <span data-addr1>505 SW 10th St.</span>, <span data-addr2>Fairfield, Illinois 62837</span> · <span data-phone-text>(618) 842-3884</span></div>
   </div>
 </footer>
 
@@ -596,7 +595,7 @@ var SHEET_ID = '1KCc5j1-E33leXtiCA51c1-8D-ShE9rzFCGMUw5rBXlk';
     var updates=document.getElementById('upd').checked;
     if(!FORM_URL){
       var body='From: '+g('n')+' <'+g('e')+'>\n'+(updates?'Wants email updates: Yes\n':'')+'\n'+g('m');
-      note.textContent='Your email app should open with the message ready to send. If it does not, email '+CONTACT_EMAIL+' directly.';
+      note.textContent='Your email app should open with the message ready to send. If it does not, please call the office.';
       window.location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(g('s'))+'&body='+encodeURIComponent(body);
       return;
     }
@@ -604,7 +603,7 @@ var SHEET_ID = '1KCc5j1-E33leXtiCA51c1-8D-ShE9rzFCGMUw5rBXlk';
     fetch(FORM_URL,{method:'POST',body:new URLSearchParams({name:g('n'),email:g('e'),subject:g('s'),message:g('m'),updates:updates?'yes':'no',website:g('hp')})})
     .then(function(r){return r.json();})
     .then(function(d){if(!d.ok)throw new Error('failed');f.reset();note.textContent='Message sent. Thank you, we will get back to you.';})
-    .catch(function(){note.textContent='Sorry, we could not confirm your message was sent. Please email '+CONTACT_EMAIL+' or call the office.';})
+    .catch(function(){note.textContent='Sorry, we could not confirm your message was sent. Please call the office.';})
     .then(function(){btn.disabled=false;btn.textContent='Send message';});
   });
   document.querySelectorAll('[data-placeholder]').forEach(function(a){a.addEventListener('click',function(e){if(a.hasAttribute('data-placeholder'))e.preventDefault();});a.title='Link to be added';});
