@@ -566,7 +566,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
 <footer>
   <div class="wrap">
     <ul class="fl">
-      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#preparedness">Preparedness</a></li><li><a href="#members">Members</a></li><li><a href="#weather">Weather</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#preparedness">Preparedness</a></li><li><a href="#members">Members</a><a href="#photos">Photos</a></li><li><a href="#weather">Weather</a></li><li><a href="#contact">Contact</a></li>
     </ul>
     <div>Wayne County Emergency Management Agency · <span data-addr1>505 SW 10th St.</span>, <span data-addr2>Fairfield, Illinois 62837</span> · <span data-phone-text>(618) 842-3884</span></div>
   </div>
@@ -778,8 +778,10 @@ var SHEET_ID = '1KCc5j1-E33leXtiCA51c1-8D-ShE9rzFCGMUw5rBXlk';
     if(!document.getElementById('lb').classList.contains('open'))return;
     if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')openLb(lbIdx-1);else if(e.key==='ArrowRight')openLb(lbIdx+1);
   });
-  renderPhotos([]);
-  loadTab('Photos').then(function(r){renderPhotos(r);}).catch(function(){});
+  var photoRows={tab:[],info:[]};
+  function refreshPhotos(){renderPhotos(photoRows.tab.concat(photoRows.info));}
+  refreshPhotos();
+  loadTab('Photos').then(function(r){photoRows.tab=r;refreshPhotos();}).catch(function(){});
 
   /* ---------- Announcement banner ---------- */
   loadTab('Announcement').then(function(r){
@@ -803,6 +805,9 @@ var SHEET_ID = '1KCc5j1-E33leXtiCA51c1-8D-ShE9rzFCGMUw5rBXlk';
       var q=encodeURIComponent((v.streetaddress||'505 SW 10th St.')+', '+(v.citystatezip||'Fairfield, IL 62837'));
       if(m&&m.tagName==='IFRAME')m.src='https://maps.google.com/maps?q='+q+'&z=14&output=embed';
       else if(m)m.href='https://www.google.com/maps/search/?api=1&query='+q;}
+    var pr=r.filter(function(x){return /^photo/i.test(x.setting||'');}).map(function(x){
+      var parts=(x.value||'').split('|');return {'photo link':parts[0].trim(),caption:(x.caption||parts.slice(1).join('|')).trim()};});
+    if(pr.length){photoRows.info=pr;refreshPhotos();}
     var fb=safeUrl(v.facebooklink);if(fb)each('[data-fb]',function(a){a.href=fb;});
     var st=safeUrl(v.weatherstationlink);if(st)each('[data-station]',function(a){a.href=st;a.target='_blank';a.rel='noopener';a.removeAttribute('data-placeholder');a.removeAttribute('title');});
   }).catch(function(){});
